@@ -6,7 +6,7 @@ Instrument Github Repository to be used with BITS structure at the APS
 ## Installing your own BITS instrument
 
 ```bash
-export ENV_NAME=BITS_env
+export ENV_NAME=31ide-lynx-bits
 conda create -y -n $ENV_NAME python=3.11
 conda activate $ENV_NAME
 pip install apsbits
@@ -15,7 +15,7 @@ pip install apsbits
 
 ## Creating a New Instrument
 ```bash
-export YOUR_INSTRUMENT_NAME=new_instrument
+export YOUR_INSTRUMENT_NAME=lynx
 create-bits $YOUR_INSTRUMENT_NAME
 pip install -e .
 ```
@@ -29,13 +29,19 @@ To start the bluesky instrument session in a ipython execute the next command in
 ipython
 ```
 
+or, combining steps from below:
+
+```bash
+ipython -i -c "from lynx.startup import *"
+```
+
 ## Jupyter Notebook Start
 Start JupyterLab, a Jupyter notebook server, or a notebook, VSCode.
 
 ## Starting the BITS Package
 
 ```py
-from YOUR_INSTRUMENT_NAME.startup import *
+from lynx.startup import *
 ```
 
 ## Run Sim Plan Demo
@@ -77,7 +83,7 @@ the usual way to (re)start the QS host process. Using `restart`, the process
 runs in the background.
 
 ```bash
-./src/YOUR_INSTRUMENT_NAME_qserver/qs_host.sh restart
+./src/lynx_qserver/qs_host.sh restart
 ```
 
 ### Run a queueserver client GUI
@@ -90,11 +96,11 @@ queue-monitor &
 
 ### Shell script explained
 
-A [shell script](https://github.com/BCDA-APS/BITS/blob/main/src/apsbits/demo_qserver/qs_host.sh) (`./src/YOUR_INSTRUMENT_NAME_qserver/qs_host.sh`) starts the QS host process. Below
+A [shell script](https://github.com/BCDA-APS/BITS/blob/main/src/apsbits/demo_qserver/qs_host.sh) (`./src/lynx_qserver/qs_host.sh`) starts the QS host process. Below
 are all the command options, and what they do.
 
 ```bash
-(BITS_env) $ ./src/YOUR_INSTRUMENT_NAME_qserver/qs_host.sh help
+(BITS_env) $ ./src/lynx_qserver/qs_host.sh help
 Usage: qs_host.sh {start|stop|restart|status|checkup|console|run} [NAME]
 
     COMMANDS
