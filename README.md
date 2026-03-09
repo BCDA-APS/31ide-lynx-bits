@@ -2,6 +2,9 @@
 
 Instrument Github Repository to be used with BITS structure at the APS
 
+This repository moved to: <https://git.aps.anl.gov/31id/31ide-lynx-bits>
+
+All content here is archived.
 
 ## Installing your own BITS instrument
 
